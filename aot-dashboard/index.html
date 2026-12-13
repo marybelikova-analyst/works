@@ -221,8 +221,8 @@ svg.fill{width:100%;height:100%;display:block}
 /* location and event pictures sit above the page drawing (#pageart, z-index 15), so it does not show through */
 .loccard .eimg,.ecard .eimg{position:relative;z-index:16}
 /* event and location pictures keep the frame of the reference screen (round 5, B1 + I1): a fixed aspect ratio,
-   as wide as the card allows but never taller than on the reference screen; compact modes no longer squash them */
-.ecard .eimg.ev,.fitz .eimg.ev,.fitz.c1 .eimg.ev,.fitz.c2 .eimg.ev,.fitz.c3 .eimg.ev{display:flex;height:auto;min-height:0;aspect-ratio:3/2;width:min(calc(100% - calc(6px*var(--s))),calc(274px*var(--s)));align-self:center;flex:none}
+   as wide as the card text (event cards) or the card allows (locations); compact modes no longer squash them */
+.ecard .eimg.ev,.fitz .eimg.ev,.fitz.c1 .eimg.ev,.fitz.c2 .eimg.ev,.fitz.c3 .eimg.ev{display:flex;height:auto;min-height:0;aspect-ratio:3/2;width:calc(100% - calc(6px*var(--s)));align-self:center;flex:none}
 .loccard .wb>.eimg{flex:none;height:auto;min-height:0;aspect-ratio:379/217;width:min(calc(100% - calc(6px*var(--s))),calc(379px*var(--s)));align-self:center}
 .eimg img{width:100%;height:100%;object-fit:cover;border-radius:calc(3px*var(--s))}
 .ecard{display:flex;flex-direction:column;height:100%}
