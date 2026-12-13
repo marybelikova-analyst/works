@@ -629,9 +629,21 @@ img,svg image{filter:var(--sepia)}
   .ihero{min-height:420px}
   input[type=search]{width:100%}
 }
+/* loading screen: shown while the large page downloads, removed after the first render */
+#loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:var(--night);transition:opacity .4s ease}
+#loader.done{opacity:0;pointer-events:none}
+#loader h1{margin:0;font:700 var(--fs-page)/1.1 var(--display);letter-spacing:.12em;color:var(--cream);text-transform:uppercase}
+#loader h1 b{color:var(--amber);font-weight:700}
+#loader span{font-size:var(--fs-small);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#loader .bar{width:200px;height:2px;background:rgba(239,228,204,.14);overflow:hidden;border-radius:1px}
+#loader .bar i{display:block;width:40%;height:100%;background:var(--amber);animation:ldr 1.2s ease-in-out infinite}
+@keyframes ldr{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){#loader .bar i{animation:none;width:100%;opacity:.6}}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite"><h1>Attack on <b>Titan</b></h1><span>Chronicle of the Walls</span><div class="bar"><i></i></div><span>Loading…</span></div>
 <dialog class="dnote" id="dnote" aria-labelledby="dnote-h"><h3 id="dnote-h">Desktop only</h3><p>This dashboard is made for a desktop or laptop screen, at least 1280 px wide. On a phone or tablet some pages do not display correctly.</p><form method="dialog"><button>Continue anyway</button></form></dialog>
 <div class="app">
   <aside class="side">
@@ -2019,6 +2031,8 @@ document.addEventListener('mousemove',e=>{if(tip.hidden)return;const r=tip.getBo
 render();
 /* re-render once web fonts are in, so measured labels use the real font */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>render());
+/* hide the loading screen once the first render is on screen */
+requestAnimationFrame(()=>{const l=document.getElementById('loader');if(!l)return;l.classList.add('done');setTimeout(()=>l.remove(),450)});
 </script>
 </body>
 </html>
